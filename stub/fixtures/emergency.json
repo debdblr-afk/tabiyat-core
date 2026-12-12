@@ -1,0 +1,20 @@
+{
+  "triage": {
+    "language_detected": "en",
+    "normalized_complaint": "crushing chest pain with sweating and pain spreading to the left arm",
+    "specialty": "emergency_department",
+    "specialty_confidence": 0.99,
+    "alternates": [],
+    "urgency": "emergency",
+    "red_flags": ["chest_pain_with_sweating_or_radiation"],
+    "follow_up_questions": [],
+    "patient_summary": "Chest pain with sweating and arm radiation. This needs emergency care now.",
+    "disclaimer": "Tabiyat helps you find care. It is not medical advice.",
+    "model": "rules/red_flags",
+    "latency_ms": 2
+  },
+  "search": {
+    "results": [],
+    "search_meta": {"radius_km_requested": 6, "radius_km_used": 6, "widened": false, "notice": "Emergency red flag: call 108 or go to the nearest emergency department. No clinic cards are shown."}
+  }
+}

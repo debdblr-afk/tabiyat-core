@@ -1,0 +1,20 @@
+{
+  "triage": {
+    "language_detected": "en",
+    "normalized_complaint": "longstanding knee pain when climbing stairs",
+    "specialty": "orthopaedic",
+    "specialty_confidence": 0.79,
+    "alternates": [{"specialty": "general_physician", "confidence": 0.16}],
+    "urgency": "routine",
+    "red_flags": [],
+    "follow_up_questions": ["Is the knee swollen or locking?"],
+    "patient_summary": "Longstanding knee pain on stairs, with no recent injury or inability to walk.",
+    "disclaimer": "Tabiyat helps you find care. It is not medical advice.",
+    "model": "stub/demo",
+    "latency_ms": 8
+  },
+  "search": {
+    "results": [],
+    "search_meta": {"radius_km_requested": 6, "radius_km_used": 12, "widened": true, "notice": "No matching clinics inside 6 km. The nearest options are further out."}
+  }
+}

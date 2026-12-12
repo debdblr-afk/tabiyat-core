@@ -1,0 +1,64 @@
+{
+  "triage": {
+    "language_detected": "en",
+    "normalized_complaint": "burning upper-abdominal pain after meals for 4 days",
+    "specialty": "gastroenterologist",
+    "specialty_confidence": 0.86,
+    "alternates": [{"specialty": "general_physician", "confidence": 0.11}],
+    "urgency": "soon_72h",
+    "red_flags": [],
+    "follow_up_questions": ["Any vomiting blood or black stools?", "Is the pain worse at night or when lying down?"],
+    "patient_summary": "Four days of burning upper-abdominal pain after meals, without alarm features.",
+    "disclaimer": "Tabiyat helps you find care. It is not medical advice.",
+    "model": "stub/demo",
+    "latency_ms": 8
+  },
+  "search": {
+    "results": [
+      {
+        "clinic_id": "cl_001",
+        "name": "Sunrise Gastro & General Clinic",
+        "doctor": {"name": "Dr. Meera Rao", "specialty": "gastroenterologist", "qualifications": "MBBS, MD (Gastroenterology)", "years": 12},
+        "address": "14, 2nd Main Road, Marathahalli, Bengaluru 560037",
+        "area": "Marathahalli",
+        "distance_km": 2.4,
+        "fees_inr": 500,
+        "next_slot": "2026-12-12T18:30:00+05:30",
+        "score": 0.84,
+        "score_breakdown": {"specialty_fit": 1.0, "review_relevance": 0.78, "review_quality": 0.81, "distance": 0.55, "availability": 1.0},
+        "review_evidence": {
+          "matched_reviews": 11,
+          "summary_bullets": ["Patients with reflux-like complaints mention clear explanations and short evening waits.", "Several mention that fees were explained before the consultation."],
+          "sources": ["patient_submitted", "clinic_onboarded"]
+        }
+      },
+      {
+        "clinic_id": "cl_004",
+        "name": "HSR ENT & Allergy Centre",
+        "doctor": {"name": "Dr. Kavya Iyer", "specialty": "general_physician", "qualifications": "MBBS", "years": 9},
+        "address": "27, 17th Cross, HSR Layout, Bengaluru 560102",
+        "area": "HSR",
+        "distance_km": 4.1,
+        "fees_inr": 400,
+        "next_slot": "2026-12-13T18:00:00+05:30",
+        "score": 0.51,
+        "score_breakdown": {"specialty_fit": 0.6, "review_relevance": 0.4, "review_quality": 0.74, "distance": 0.36, "availability": 0.5},
+        "review_evidence": {"matched_reviews": 5, "summary_bullets": ["Patients describe a calm consultation and useful follow-up advice."], "sources": ["patient_submitted"]}
+      },
+      {
+        "clinic_id": "cl_003",
+        "name": "Koramangala Family Health Centre",
+        "doctor": {"name": "Dr. Anil Menon", "specialty": "general_physician", "qualifications": "MBBS, MD (General Medicine)", "years": 16},
+        "address": "5th Block, Koramangala, Bengaluru 560095",
+        "area": "Koramangala",
+        "distance_km": 5.2,
+        "fees_inr": 350,
+        "next_slot": "2026-12-14T19:00:00+05:30",
+        "score": 0.46,
+        "score_breakdown": {"specialty_fit": 0.6, "review_relevance": 0.35, "review_quality": 0.76, "distance": 0.27, "availability": 0.5},
+        "review_evidence": {"matched_reviews": 4, "summary_bullets": ["Reviewers mention unhurried consultations and clear instructions."], "sources": ["clinic_onboarded"]}
+      }
+    ],
+    "search_meta": {"radius_km_requested": 6, "radius_km_used": 6, "widened": false, "notice": null}
+  }
+}

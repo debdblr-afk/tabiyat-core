@@ -1,0 +1,38 @@
+{
+  "triage": {
+    "language_detected": "en",
+    "normalized_complaint": "itchy skin rash on forearms for two weeks",
+    "specialty": "dermatologist",
+    "specialty_confidence": 0.81,
+    "alternates": [{"specialty": "general_physician", "confidence": 0.14}],
+    "urgency": "routine",
+    "red_flags": [],
+    "follow_up_questions": ["Is the rash spreading or oozing?"],
+    "patient_summary": "Two weeks of itchy forearm rash, with no breathing or bleeding concerns.",
+    "disclaimer": "Tabiyat helps you find care. It is not medical advice.",
+    "model": "stub/demo",
+    "latency_ms": 8
+  },
+  "search": {
+    "results": [
+      {
+        "clinic_id": "cl_002",
+        "name": "Indiranagar Skin & Hair Clinic",
+        "doctor": {"name": "Dr. Nandita Bose", "specialty": "dermatologist", "qualifications": "MBBS, MD (Dermatology)", "years": 8},
+        "address": "12, 100 Feet Road, Indiranagar, Bengaluru 560038",
+        "area": "Indiranagar",
+        "distance_km": 1.8,
+        "fees_inr": 450,
+        "next_slot": "2026-12-13T18:15:00+05:30",
+        "score": 0.59,
+        "score_breakdown": {"specialty_fit": 1.0, "review_relevance": 0.6, "review_quality": 0.71, "distance": 0.64, "availability": 0.5},
+        "review_evidence": {
+          "matched_reviews": 2,
+          "summary_bullets": ["Only 2 reviews mention this: patients describe a quick consultation and clear instructions."],
+          "sources": ["patient_submitted"]
+        }
+      }
+    ],
+    "search_meta": {"radius_km_requested": 6, "radius_km_used": 6, "widened": false, "notice": "Only one clinic cleared the minimum score."}
+  }
+}
