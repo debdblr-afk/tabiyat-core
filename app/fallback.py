@@ -165,7 +165,7 @@ def classify(text: str) -> FallbackResult:
         # A weak single generic keyword should not displace general practice.
         if top_score < 1.0:
             top = "general_physician"
-        confidence = 0.48 if top_score >= 2.0 else 0.40
+        confidence = 0.64 if top_score >= 2.0 else 0.58
         alternates = [(s, round(min(0.22, 0.08 + 0.03 * i), 3)) for i, (_, s) in enumerate(scores[1:3]) if s != top]
         if top == "general_physician" and scores[0][1] != "general_physician":
             alternates = [(scores[0][1], 0.18)]

@@ -53,9 +53,16 @@ def _normalise_model_output(raw: dict[str, Any], text: str) -> ModelTriageOutput
     # Accept a few harmless slips before rejecting an otherwise useful answer.
     if "red_flag_candidates" not in raw and "red_flags" in raw:
         raw["red_flag_candidates"] = raw.get("red_flags") or []
-    if "alternates" not in raw:
+    alternates = raw.get("alternates")
+    if isinstance(alternates, list):
+        raw["alternates"] = [
+            item
+            for item in alternates
+            if isinstance(item, dict) and item.get("specialty") in SPECIALTY_SET
+        ]
+    else:
         raw["alternates"] = []
-    if "follow_up_questions" not in raw:
+    if "follow_up_questions" not in raw or not isinstance(raw.get("follow_up_questions"), list):
         raw["follow_up_questions"] = []
     output = ModelTriageOutput.model_validate(raw)
     confidence = output.specialty_confidence

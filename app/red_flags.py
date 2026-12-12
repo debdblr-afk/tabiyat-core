@@ -240,7 +240,10 @@ NEGATORS = {
     "illada", "illu", "beku", "beda",
 }
 # Postposed negation is common in Indian languages: "chest pain nahi hai".
-POST_NEGATORS = {"nahi", "nahin", "nhi", "na", "mat", "illa", "illaa", "illade", "illada", "beda"}
+POST_NEGATORS = {
+    "nahi", "nahin", "nhi", "na", "mat", "illa", "illaa", "illade", "illada", "beda",
+    "negative", "absent", "none",
+}
 CLAUSE_BREAKS = re.compile(
     r"[.!?;:\n]|\b(?:but|however|though|although|whereas|except|and|with|aur)\b",
     re.IGNORECASE,

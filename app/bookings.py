@@ -35,7 +35,8 @@ def build_doctor_note(
     note = (
         "TABIYAT PRE-VISIT NOTE\n"
         f"Ref: {booking_id}\n"
-        f"Patient: {patient_name or 'not given'} · consent given {iso_utc(consent_ts)}\n"
+        f"Patient: {_clean_inline(patient_name, 120) if patient_name else 'not given'} · "
+        f"consent given {iso_utc(consent_ts)}\n"
         f'Complaint (their words): "{_clean_inline(raw_text, 260)}"\n'
         f"Duration: {duration} · Language: {language} · Channel: {channel}\n"
         f"Summary: {_clean_inline(patient_summary, 260)}\n"

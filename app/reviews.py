@@ -18,6 +18,7 @@ from app.utils import normalize_space
 
 logger = logging.getLogger("tabiyat.reviews")
 MAX_BULLET_WORDS = 18
+SUMMARY_VERSION = "2026-12-12.2"
 
 
 class SummaryModel(BaseModel):
@@ -51,7 +52,7 @@ def _snippet(text: str, max_words: int = 13) -> str:
 
 
 def _cache_key(clinic_id: str, condition_key: str, latest: datetime | None, count: int) -> str:
-    raw = f"{clinic_id}|{condition_key}|{latest.isoformat() if latest else ''}|{count}"
+    raw = f"{SUMMARY_VERSION}|{clinic_id}|{condition_key}|{latest.isoformat() if latest else ''}|{count}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 

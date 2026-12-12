@@ -39,11 +39,17 @@ NEBIUS_MODEL=...                                                      # a 70B-cl
 DATABASE_URL=postgresql://postgres.<ref>:<password>@aws-1-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require
 ```
 
-Generate the internal key and phone salt too:
+Generate the internal key and phone salt in place:
 
 ```bash
-INTERNAL_API_KEY=$(openssl rand -hex 24)
-PHONE_HASH_SALT=$(openssl rand -hex 24)
+python - <<'PY'
+import pathlib, secrets
+p = pathlib.Path(".env")
+s = p.read_text()
+s = s.replace("replace-with-a-random-internal-key", secrets.token_hex(24))
+s = s.replace("replace-with-a-random-salt", secrets.token_hex(24))
+p.write_text(s)
+PY
 ```
 
 Then:
@@ -57,7 +63,7 @@ Call it:
 
 ```bash
 export API=http://localhost:8080
-export KEY=$INTERNAL_API_KEY
+export KEY=$(grep '^INTERNAL_API_KEY=' .env | cut -d= -f2)
 
 curl -s $API/healthz
 
