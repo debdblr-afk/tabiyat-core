@@ -7,5 +7,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 eval/.cache/
+logs/
+.run/
+supabase/.temp/
 *.log
 .DS_Store
+
+*.egg-info/
