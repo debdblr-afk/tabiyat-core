@@ -77,6 +77,18 @@ If `NEBIUS_API_KEY` is missing, the service still runs and routes with the
 deterministic keyword fallback. Add the key to switch `/v1/triage` to the live
 model. No client is ever blocked on the model.
 
+### Client stub (no DB, no model)
+
+The original contract-shaped stub is kept in `stub/` so client lanes can work
+without Postgres or a Nebius key:
+
+```bash
+INTERNAL_API_KEY=dev-internal-key uvicorn stub.app:app --port 8081
+```
+
+It has four fixtures: `normal`, `only_2_reviews`, `no_clinics` and `emergency`.
+Select one with `X-Demo-Scenario: emergency` or let the complaint text choose.
+
 ### Supabase
 
 Use the **session pooler** URL from *Project settings → Database → Connection
@@ -145,7 +157,7 @@ fewer than three results rather than padding the list.
 |---|---|
 | Provider | Nebius Token Factory, OpenAI-compatible |
 | Base URL | from the endpoint card, e.g. `https://api.tokenfactory.eu-south-1.nebius.com/v1/` |
-| Model | a 70B-class open model id from the console, set in `NEBIUS_MODEL` |
+| Model | `meta-llama/Meta-Llama-3.1-70B-Instruct` in this build; set the exact console id in `NEBIUS_MODEL` |
 | Temperature | `0.1` |
 | Max output | `700` tokens |
 | Triage prompt | [`prompts/triage.md`](prompts/triage.md) |
@@ -340,7 +352,8 @@ scrape.
 make test
 ```
 
-Covers 49 red-flag/ranking/util cases plus API-level emergency, ranking, consent,
+65 tests: red-flag positives and negations, ranking math, location-aware scheduling,
+fallback routing, model-output validation, API-level emergency, ranking, consent,
 booking-note and privacy checks.
 
 ## Contract
